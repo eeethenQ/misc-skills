@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>dsh-chinolor-theme — palette preview</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; background: #232624; color: #e4dfd7; }
+  header { padding: 20px 24px 8px; }
+  header h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+  header p { margin: 0; opacity: .7; font-size: 12px; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 24px 28px; }
+  @media (max-width: 900px) { .panes { grid-template-columns: 1fr; } }
+  .pane { border-radius: 14px; padding: 14px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); }
+  .pane-head { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dsw-alias-label-tertiary); margin-bottom: 10px; }
+  .mock { display: grid; grid-template-columns: 124px 1fr; gap: 10px; height: 300px; }
+  .mock-sidebar { background: var(--dsw-specific-sidebar-fill); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .nav { font-size: 12px; padding: 5px 8px; border-radius: 6px; color: var(--dsw-alias-label-secondary); }
+  .nav.active { background: var(--dsw-specific-sidebar-nav-item-active); color: var(--dsw-alias-label-primary); }
+  .mock-main { background: var(--dsw-alias-bg-base); border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .body { margin: 0; color: var(--dsw-alias-label-primary); }
+  .secondary { margin: 0; font-size: 12px; color: var(--dsw-alias-label-secondary); }
+  .tertiary { margin: 0; font-size: 12px; color: var(--dsw-alias-label-tertiary); }
+  .code { margin: 0; padding: 8px 10px; border-radius: 8px; font: 12px/1.6 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+          background: var(--dsw-alias-markdown-code-block); color: var(--shiki-foreground); }
+  .code .k { color: var(--shiki-token-keyword); } .code .f { color: var(--shiki-token-function); }
+  .code .s { color: var(--shiki-token-string); } .code .c { color: var(--shiki-token-comment); }
+  .code .p { color: var(--shiki-token-parameter); }
+  .actions { display: flex; gap: 6px; }
+  button { font: inherit; font-size: 12px; border-radius: 7px; padding: 5px 12px; border: 1px solid transparent; }
+  .primary { background: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary-foreground); }
+  .ghost { background: var(--dsw-alias-button-ghost-active-fill); color: var(--dsw-alias-label-primary); border-color: var(--dsw-alias-border-l2); }
+  .danger { background: var(--dsw-alias-state-error-primary); color: var(--dsw-alias-label-on-color); }
+  .mock-dialog { background: var(--dsw-alias-bg-layer-1); border: 1px solid var(--dsw-alias-border-l3); border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 12%); }
+  .dialog-title { font-weight: 600; font-size: 13px; }
+  .dialog-sub { font-size: 12px; color: var(--dsw-alias-label-caption); }
+  .swatches { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .swatches .surfaces { background: #8080802e; border-radius: 6px; padding: 6px 8px 8px; margin: -6px -8px 0; }
+  .swatches h3 { margin: 0 0 6px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dsw-alias-label-tertiary); }
+  .row { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
+  .chip { width: 16px; height: 16px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px var(--dsw-alias-border-l2); }
+  .row code { font-size: 10.5px; color: var(--dsw-alias-label-secondary); }
+  footer { padding: 0 24px 28px; font-size: 11px; opacity: .55; }
+</style>
+<header>
+  <h1>dsh-chinolor-theme</h1>
+  <p>Chinolor (iwyvi.chinolor, MIT) mapped onto DeepSeek Harness tokens — 256 per scheme, values resolved from the installed DSH stylesheets.</p>
+</header>
+<div class="panes">
+  <div class="pane light" style="--dsh-font-family-text-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsw-font-family: var(--dsh-font-family-text-default), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsw-font-family-brand: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsh-font-family-code-default: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,
+    'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei'; --ds-font-family-code: var(--dsh-font-family-code-default), 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,
+    'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei'; --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); --ds-transition-duration: 0.2s; --ds-transition-duration-fast: 0.1s; --ds-transition-duration-slow: 0.3s; --dsw-radius-xs: 4px; --dsw-radius-sm: 8px; --dsw-radius-md: 12px; --dsw-radius-lg: 16px; --dsw-radius-xl: 20px; --dsw-radius-panel: 28px; --dsw-alias-settings-card-fill: #f5f1ea; --dsw-alias-settings-card-stroke: rgb(43 49 44 / 16%); --dsw-static-amber-100: #fdeee2; --dsw-static-amber-400: #c47751; --dsw-static-amber-500: #b96c46; --dsw-static-amber-600: #a8613f; --dsw-static-amber-900: #3d2a1f; --dsw-static-blue-100: #e3eef4; --dsw-static-blue-300: #b8d2e0; --dsw-static-blue-400: #8abcd1; --dsw-static-blue-450: #6fa8c4; --dsw-static-blue-500: #619ac3; --dsw-static-blue-50: #eef4f8; --dsw-static-blue-50p: #eaf2f7; --dsw-static-blue-600: #1781b5; --dsw-static-blue-75: #e6eff5; --dsw-static-blue-800: #12658f; --dsw-static-blue-900: #0f4a6a; --dsw-static-blue-950: #0b3348; --dsw-static-deepseek-100: #e3eef4; --dsw-static-deepseek-200: #cfe3ec; --dsw-static-deepseek-300: #b8d2e0; --dsw-static-deepseek-400: #6fa8c4; --dsw-static-deepseek-450: #619ac3; --dsw-static-deepseek-500: #1781b5; --dsw-static-deepseek-50: #eef4f8; --dsw-static-deepseek-600: #12658f; --dsw-static-deepseek-700-delete: #0f4a6a; --dsw-static-deepseek-800: #0d3c57; --dsw-static-deepseek-900: #0a2e44; --dsw-static-green-100: #e8f2dc; --dsw-static-green-400: #96c24e; --dsw-static-green-500: #749b36; --dsw-static-green-500-a08: rgb(116 155 54 / 8%); --dsw-static-green-500-a12: rgb(116 155 54 / 12%); --dsw-static-green-900: #24331c; --dsw-static-neutral-00: #fbf8f3; --dsw-static-neutral-1000: #1e201f; --dsw-static-neutral-100: #efe9e1; --dsw-static-neutral-150: #eae4db; --dsw-static-neutral-200: #e6e1d8; --dsw-static-neutral-250: #e1dcd3; --dsw-static-neutral-300: #d5d0c7; --dsw-static-neutral-400: #b8b2a8; --dsw-static-neutral-500: #a8a29a; --dsw-static-neutral-50: #f6f2eb; --dsw-static-neutral-550: #9a948c; --dsw-static-neutral-600: #8f9892; --dsw-static-neutral-700: #6b7570; --dsw-static-neutral-800: #4d534e; --dsw-static-neutral-850: #3a3f3b; --dsw-static-neutral-900: #2b312c; --dsw-static-neutral-bluish-00: #f8f4ed; --dsw-static-neutral-bluish-1000: #1e201f; --dsw-static-neutral-bluish-100: #ece7de; --dsw-static-neutral-bluish-150: #e9e4db; --dsw-static-neutral-bluish-200: #e6e1d8; --dsw-static-neutral-bluish-300: #d5d0c7; --dsw-static-neutral-bluish-310: #d2ccc3; --dsw-static-neutral-bluish-400: #b8b2a8; --dsw-static-neutral-bluish-500: #a8a29a; --dsw-static-neutral-bluish-50: #f5f1ea; --dsw-static-neutral-bluish-55: #f4f0e8; --dsw-static-neutral-bluish-600: #8f9892; --dsw-static-neutral-bluish-60: #f3efe7; --dsw-static-neutral-bluish-700: #6b7570; --dsw-static-neutral-bluish-750: #5c625d; --dsw-static-neutral-bluish-75: #f0ebe2; --dsw-static-neutral-bluish-800: #4d534e; --dsw-static-neutral-bluish-850: #3a3f3b; --dsw-static-neutral-bluish-875: #333834; --dsw-static-neutral-bluish-900: #2b312c; --dsw-static-neutral-bluish-90: #eee9e0; --dsw-static-neutral-bluish-950: #232624; --dsw-static-red-100: #fadde0; --dsw-static-red-400: #d95560; --dsw-static-red-400-a12: rgb(217 85 96 / 12%); --dsw-static-red-500: #cf3a47; --dsw-static-red-50: #fdeeef; --dsw-static-red-600: #c73340; --dsw-static-red-600-a08: rgb(199 51 64 / 8%); --dsw-static-red-900: #4a1216; --dsw-static-violet-400: #b05480; --dsw-static-violet-600: #8d3f66; --dsw-alias-bg-base: #f8f4ed; --dsw-alias-bg-document-preview: #f3efe8; --dsw-alias-bg-document-selection: color-mix(in srgb, #619ac3 40%, transparent); --dsw-alias-label-document-preview: #6b7570; --dsw-alias-bg-layer-1: #fbf8f3; --dsw-alias-bg-layer-2: #f5f1ea; --dsw-alias-bg-layer-3: #f0ebe2; --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.24); --dsw-alias-bg-mask-2: rgba(0, 0, 0, 0.12); --dsw-alias-bg-mask-3: rgba(0, 0, 0, 0.48); --dsw-alias-bg-mask-photo: rgba(0, 0, 0, 0.88); --dsw-alias-bg-mask-drop: rgba(255, 255, 255, 0.7); --dsw-alias-bg-module-platform: #f3efe8; --dsw-alias-bg-multi-select: #f0ebe2; --dsw-alias-bg-overlay: #f5f1ea; --dsw-alias-bg-skeleton: rgb(43 49 44 / 4%); --dsw-alias-border-inverted2: rgb(0 0 0 / 0%); --dsw-alias-border-inverted: rgb(0 0 0 / 0%); --dsw-alias-border-l1: rgb(43 49 44 / 4%); --dsw-alias-border-l2-darkmode-thin: rgb(43 49 44 / 10%); --dsw-alias-border-l2: rgb(43 49 44 / 10%); --dsw-alias-border-l3: rgb(43 49 44 / 12%); --dsw-alias-border-l4: rgb(43 49 44 / 16%); --dsw-alias-border-selected: #b8b2a8; --dsw-alias-brand-primary-invert: #1e201f; --dsw-alias-brand-primary-new-colorprimary-new-color: #619ac3; --dsw-alias-brand-primary: #1e201f; --dsw-alias-brand-text: #1e201f; --dsw-alias-button-contrast-fill: #6b7570; --dsw-alias-button-elevated-fill: #f8f4ed; --dsw-alias-button-floating-fill: #f8f4ed; --dsw-alias-button-floating-hover: #f0ebe2; --dsw-alias-button-ghost-active-border: #a8a29a; --dsw-alias-button-ghost-active-fill: #ece7de; --dsw-alias-button-ghost-active-hover: #e9e4db; --dsw-alias-button-info-fill: #1781b5; --dsw-alias-button-info-hover: #6fa8c4; --dsw-alias-button-primary-dimmed: #ece7de; --dsw-alias-button-primary-fill: #1e201f; --dsw-alias-button-primary-hover: #5c625d; --dsw-alias-button-tool-bar-fill-invisible: rgba(31, 31, 31, 0.36); --dsw-alias-button-tool-bar-fill: rgba(84, 85, 87, 0.5); --dsw-alias-button-tool-bar-hover: rgba(84, 85, 87, 0.6); --dsw-alias-card-fill: #f6f2eb; --dsw-alias-card-fill-hover: #efe9e1; --dsw-alias-card-tile-fill: color-mix(in srgb, #fbf8f3 50%, transparent); --dsw-alias-chart-messages: #6fa8c4; --dsw-alias-chart-system: #b8b2a8; --dsw-alias-chart-tools: #b05480; --dsw-alias-hovercard-bg: #3a3f3b; --dsw-alias-hovercard-label-primary: #f8f4ed; --dsw-alias-hovercard-label-secondary: #d5d0c7; --dsw-alias-hovercard-label-tertiary: #b8b2a8; --dsw-alias-hovercard-state-done: #b05480; --dsw-alias-hovercard-state-error: #d95560; --dsw-alias-illustration-background: #f4f0e8; --dsw-alias-illustration-backing: #d2ccc3; --dsw-alias-illustration-detail: #d2ccc3; --dsw-alias-illustration-inset: #eee9e0; --dsw-alias-illustration-shadow: #eee9e0; --dsw-alias-illustration-surface: #eee9e0; --dsw-alias-interactive-bg-active: rgb(43 49 44 / 10%); --dsw-alias-interactive-bg-hover-accent: rgb(43 49 44 / 14%); --dsw-alias-interactive-bg-hover-danger: rgb(199 51 64 / 5%); --dsw-alias-interactive-bg-hover-solid: #f0ebe2; --dsw-alias-interactive-bg-hover: rgb(43 49 44 / 6%); --dsw-alias-json-tree-hover: rgb(43 49 44 / 4%); --dsw-alias-json-tree-icon: #8f9892; --dsw-alias-json-tree-keyword: #1781b5; --dsw-alias-json-tree-number: #cf510f; --dsw-alias-json-tree-property: #983680; --dsw-alias-json-tree-punctuation: #2b312c; --dsw-alias-json-tree-string: #94720c; --dsw-alias-label-caption: #a8a29a; --dsw-alias-label-deep-diving: color-mix(in srgb, #1781b5 70%, #0b3348); --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, #1781b5 30%, #0b3348); --dsw-alias-label-dimmed: #e6e1d8; --dsw-alias-label-on-color: #f8f4ed; --dsw-alias-label-primary-bluish: #0f4a6a; --dsw-alias-label-primary-dimmed: #232624; --dsw-alias-label-primary-foreground: #f8f4ed; --dsw-alias-label-primary-inverted: #f8f4ed; --dsw-alias-label-primary: #1e201f; --dsw-alias-label-secondary: #6b7570; --dsw-alias-label-shimmer: color-mix(in srgb, #1e201f 30%, transparent); --dsw-alias-label-tertiary: #8f9892; --dsw-alias-menu-icon: #4d534e; --dsw-alias-link: #1781b5; --dsw-alias-markdown-citation: #ece7de; --dsw-alias-markdown-code-block-banner: #f5f1ea; --dsw-alias-markdown-code-block: #f5f1ea; --dsw-alias-markdown-code-segment-selected: #f8f4ed; --dsw-alias-markdown-code-segment-unselected: #f0ebe2; --dsw-alias-markdown-inline-code: #f6f2eb; --dsw-alias-markdown-placeholder: #f3efe7; --dsw-alias-markdown-tag: #f0ebe2; --dsw-alias-scrollbar-bg-l1: #e6e1d8; --dsw-alias-scrollbar-bg-l2: #e6e1d8; --dsw-alias-scrollbar-hover-l1: #d5d0c7; --dsw-alias-scrollbar-hover-l2: #d5d0c7; --dsw-alias-state-business-primary: #1781b5; --dsw-alias-state-business-tertiary: #e3eef4; --dsw-alias-code-diff-added: rgb(116 155 54 / 8%); --dsw-alias-code-diff-deleted: rgb(199 51 64 / 8%); --dsw-alias-file-diff-added-bg: #eef3e4; --dsw-alias-file-diff-added-gutter: #f4f7ec; --dsw-alias-file-diff-added-marker: #749b36; --dsw-alias-file-diff-deleted-bg: #fbeaea; --dsw-alias-file-diff-deleted-gutter: #fdf2f2; --dsw-alias-file-diff-deleted-marker: #c73340; --dsw-alias-state-done-primary: #8d3f66; --dsw-alias-state-error-primary: #c73340; --dsw-alias-state-error-secondary: #d95560; --dsw-alias-state-idle-primary: #d5d0c7; --dsw-alias-state-success-primary: #749b36; --dsw-alias-state-success-secondary: #96c24e; --dsw-alias-state-success-tertiary: #e8f2dc; --dsw-alias-state-warn-label: #a8613f; --dsw-alias-state-warn-primary: #b96c46; --dsw-alias-state-warn-secondary: #c47751; --dsw-alias-state-warn-tertiary: #fdeee2; --dsw-alias-switch-thumb: #f8f4ed; --dsw-alias-toast-action: #6fa8c4; --dsw-alias-toast-bg: #4d534e; --dsw-alias-toast-label: #f8f4ed; --dsw-alias-tooltip-bg: #3a3f3b; --dsw-alias-tooltip-key-bg: color-mix(in srgb, #3a3f3b, white 18%); --dsw-alias-tooltip-label: #f8f4ed; --dsw-alias-trajectory-accent: #619ac3; --dsw-alias-turn-trigger-bg: #f5f1ea; --dsw-alias-turn-trigger-bg-hover: rgb(43 49 44 / 6%); --dsw-specific-bubble-highlight: #cfe3ec; --dsw-specific-bubble: #eef4f8; --dsw-specific-file-upload-track: rgba(0, 0, 0, 0.08); --dsw-specific-guide-hero: #e6e1d8; --dsw-specific-sidebar-right-flash: #619ac3; --dsw-specific-input-major: #f8f4ed; --dsw-specific-login-input: #f5f1ea; --dsw-menu-surface-fill: rgb(248 244 237 / 72%); --dsw-alias-menu-group-header-fill: rgb(243 239 232 / 94%); --dsw-specific-menu: rgb(248 244 237 / 72%); --dsw-specific-selector: #f0ebe2; --dsw-specific-sidebar-fill: #eee8e0; --dsw-specific-sidebar-nav-item-active-accent: #cfe3ec; --dsw-specific-sidebar-nav-item-active: #e9e4db; --dsw-specific-tip: #f0ebe2; --shiki-foreground: #2b312c; --shiki-background: #f5f1ea; --shiki-token-constant: #cf510f; --shiki-token-string: #94720c; --shiki-token-comment: #8f9892; --shiki-token-keyword: #b05480; --shiki-token-parameter: #cf510f; --shiki-token-function: #1781b5; --shiki-token-string-expression: #94720c; --shiki-token-punctuation: #6b7570; --shiki-token-link: #1781b5;">
+    <div class="pane-head">light</div>
+    <div class="mock">
+      <aside class="mock-sidebar">
+        <div class="nav active">Conversation</div>
+        <div class="nav">Files</div>
+        <div class="nav">Settings</div>
+      </aside>
+      <main class="mock-main">
+        <div class="mock-chat">
+          <p class="body">The assistant answers on the paper surface.</p>
+          <p class="secondary">Secondary line — timestamps, token counts.</p>
+          <p class="tertiary">Tertiary line — hints and metadata.</p>
+          <pre class="code"><span class="k">const</span> <span class="f">render</span> = (<span class="p">theme</span>) =&gt; {
+  <span class="c">// resolve the palette</span>
+  <span class="k">return</span> <span class="s">'chinolor'</span>
+}</pre>
+          <div class="actions">
+            <button class="primary">Primary</button>
+            <button class="ghost">Ghost</button>
+            <button class="danger">Delete</button>
+          </div>
+        </div>
+        <div class="mock-dialog">
+          <div class="dialog-title">Dialog on layer 1</div>
+          <div class="dialog-sub">Muted copy inside the raised surface</div>
+        </div>
+      </main>
+    </div>
+    <div class="swatches">
+      <section class="surfaces"><h3>Surfaces</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-base)"></span>
+        <code>--dsw-alias-bg-base</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-1)"></span>
+        <code>--dsw-alias-bg-layer-1</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-2)"></span>
+        <code>--dsw-alias-bg-layer-2</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-3)"></span>
+        <code>--dsw-alias-bg-layer-3</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-overlay)"></span>
+        <code>--dsw-alias-bg-overlay</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-module-platform)"></span>
+        <code>--dsw-alias-bg-module-platform</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-specific-sidebar-fill)"></span>
+        <code>--dsw-specific-sidebar-fill</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-document-preview)"></span>
+        <code>--dsw-alias-bg-document-preview</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-markdown-code-block)"></span>
+        <code>--dsw-alias-markdown-code-block</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-specific-bubble)"></span>
+        <code>--dsw-specific-bubble</code>
+      </div></section><section><h3>Ink</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-primary)"></span>
+        <code>--dsw-alias-label-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-secondary)"></span>
+        <code>--dsw-alias-label-secondary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-tertiary)"></span>
+        <code>--dsw-alias-label-tertiary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-caption)"></span>
+        <code>--dsw-alias-label-caption</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-dimmed)"></span>
+        <code>--dsw-alias-label-dimmed</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-link)"></span>
+        <code>--dsw-alias-link</code>
+      </div></section><section><h3>States</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-error-primary)"></span>
+        <code>--dsw-alias-state-error-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-warn-primary)"></span>
+        <code>--dsw-alias-state-warn-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-warn-label)"></span>
+        <code>--dsw-alias-state-warn-label</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-success-primary)"></span>
+        <code>--dsw-alias-state-success-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-done-primary)"></span>
+        <code>--dsw-alias-state-done-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-business-primary)"></span>
+        <code>--dsw-alias-state-business-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-chart-messages)"></span>
+        <code>--dsw-alias-chart-messages</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-chart-tools)"></span>
+        <code>--dsw-alias-chart-tools</code>
+      </div></section><section><h3>Syntax</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-keyword)"></span>
+        <code>--shiki-token-keyword</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-string)"></span>
+        <code>--shiki-token-string</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-function)"></span>
+        <code>--shiki-token-function</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-constant)"></span>
+        <code>--shiki-token-constant</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-parameter)"></span>
+        <code>--shiki-token-parameter</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-comment)"></span>
+        <code>--shiki-token-comment</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-punctuation)"></span>
+        <code>--shiki-token-punctuation</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-link)"></span>
+        <code>--shiki-token-link</code>
+      </div></section>
+    </div>
+  </div>
+  <div class="pane dark" style="--dsh-font-family-text-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsw-font-family: var(--dsh-font-family-text-default), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsw-font-family-brand: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --dsh-font-family-code-default: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,
+    'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei'; --ds-font-family-code: var(--dsh-font-family-code-default), 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,
+    'Liberation Mono', Menlo, Courier, 'PingFang SC', 'Microsoft YaHei'; --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); --ds-transition-duration: 0.2s; --ds-transition-duration-fast: 0.1s; --ds-transition-duration-slow: 0.3s; --dsw-radius-xs: 4px; --dsw-radius-sm: 8px; --dsw-radius-md: 12px; --dsw-radius-lg: 16px; --dsw-radius-xl: 20px; --dsw-radius-panel: 28px; --dsw-alias-settings-card-fill: #3d3f3b; --dsw-alias-settings-card-stroke: rgb(228 223 215 / 20%); --dsw-static-amber-100: #fdeee2; --dsw-static-amber-400: #e08a5f; --dsw-static-amber-500: #c47751; --dsw-static-amber-600: #b96c46; --dsw-static-amber-900: #3d2a1f; --dsw-static-blue-100: #d5e6ef; --dsw-static-blue-300: #a9cbdb; --dsw-static-blue-400: #8abcd1; --dsw-static-blue-450: #7eb5cf; --dsw-static-blue-500: #619ac3; --dsw-static-blue-50: #e8f1f6; --dsw-static-blue-50p: #e4eff5; --dsw-static-blue-600: #4a90b8; --dsw-static-blue-75: #dceaf2; --dsw-static-blue-800: #2f6a86; --dsw-static-blue-900: #1f4d63; --dsw-static-blue-950: #16384a; --dsw-static-deepseek-100: #d5e6ef; --dsw-static-deepseek-200: #bcd9e6; --dsw-static-deepseek-300: #a9cbdb; --dsw-static-deepseek-400: #8abcd1; --dsw-static-deepseek-450: #7eb5cf; --dsw-static-deepseek-500: #619ac3; --dsw-static-deepseek-50: #e8f1f6; --dsw-static-deepseek-600: #4a90b8; --dsw-static-deepseek-700-delete: #2f6a86; --dsw-static-deepseek-800: #26566d; --dsw-static-deepseek-900: #1b4152; --dsw-static-green-100: #dfeecd; --dsw-static-green-400: #a8d162; --dsw-static-green-500: #96c24e; --dsw-static-green-500-a08: rgb(150 194 78 / 8%); --dsw-static-green-500-a12: rgb(150 194 78 / 12%); --dsw-static-green-900: #23331c; --dsw-static-neutral-00: #fbf8f3; --dsw-static-neutral-1000: #1e201f; --dsw-static-neutral-100: #d4cec3; --dsw-static-neutral-150: #c9c3b8; --dsw-static-neutral-200: #b3bcb3; --dsw-static-neutral-250: #a9b2a9; --dsw-static-neutral-300: #9aa69b; --dsw-static-neutral-400: #8a988e; --dsw-static-neutral-500: #7c8a80; --dsw-static-neutral-50: #e9e4dc; --dsw-static-neutral-550: #757f79; --dsw-static-neutral-600: #757f79; --dsw-static-neutral-700: #636b66; --dsw-static-neutral-800: #474b4c; --dsw-static-neutral-850: #3d3f3b; --dsw-static-neutral-900: #2f332f; --dsw-static-neutral-bluish-00: #f8f4ed; --dsw-static-neutral-bluish-1000: #1e201f; --dsw-static-neutral-bluish-100: #bab4a9; --dsw-static-neutral-bluish-150: #b3bcb3; --dsw-static-neutral-bluish-200: #a9b2a9; --dsw-static-neutral-bluish-300: #9aa69b; --dsw-static-neutral-bluish-310: #95a196; --dsw-static-neutral-bluish-400: #8a988e; --dsw-static-neutral-bluish-500: #7c8a80; --dsw-static-neutral-bluish-50: #e4dfd7; --dsw-static-neutral-bluish-55: #ddd8cf; --dsw-static-neutral-bluish-600: #757f79; --dsw-static-neutral-bluish-60: #d4cec3; --dsw-static-neutral-bluish-700: #636b66; --dsw-static-neutral-bluish-750: #565d58; --dsw-static-neutral-bluish-75: #c9c3b8; --dsw-static-neutral-bluish-800: #474b4c; --dsw-static-neutral-bluish-850: #3d3f3b; --dsw-static-neutral-bluish-875: #363433; --dsw-static-neutral-bluish-900: #2f332f; --dsw-static-neutral-bluish-90: #c2bcb1; --dsw-static-neutral-bluish-950: #2b312c; --dsw-static-red-100: #f6d9dc; --dsw-static-red-400: #ee3f4d; --dsw-static-red-400-a12: rgb(238 63 77 / 12%); --dsw-static-red-500: #f05661; --dsw-static-red-50: #fdeeef; --dsw-static-red-600: #ee3f4d; --dsw-static-red-600-a08: rgb(238 63 77 / 8%); --dsw-static-red-900: #40141a; --dsw-static-violet-400: #d276a3; --dsw-static-violet-600: #b05480; --dsw-alias-bg-base: #2b312c; --dsw-alias-bg-document-preview: #2b312c; --dsw-alias-bg-document-selection: color-mix(in srgb, #619ac3 40%, transparent); --dsw-alias-label-document-preview: #9aa69b; --dsw-alias-bg-layer-1: #363433; --dsw-alias-bg-layer-2: #3d3f3b; --dsw-alias-bg-layer-3: #474b4c; --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.5); --dsw-alias-bg-mask-2: rgba(0, 0, 0, 0.2); --dsw-alias-bg-mask-3: rgba(0, 0, 0, 0.48); --dsw-alias-bg-mask-photo: rgba(0, 0, 0, 0.88); --dsw-alias-bg-mask-drop: rgba(39, 39, 48, 0.7); --dsw-alias-bg-module-platform: #232624; --dsw-alias-bg-multi-select: #2f332f; --dsw-alias-bg-overlay: #474b4c; --dsw-alias-bg-skeleton: rgb(228 223 215 / 8%); --dsw-alias-border-inverted2: rgb(255 255 255 / 8%); --dsw-alias-border-inverted: rgb(255 255 255 / 6%); --dsw-alias-border-l1: rgb(228 223 215 / 6%); --dsw-alias-border-l2-darkmode-thin: rgb(228 223 215 / 6%); --dsw-alias-border-l2: rgb(228 223 215 / 12%); --dsw-alias-border-l3: rgb(228 223 215 / 16%); --dsw-alias-border-l4: rgb(228 223 215 / 20%); --dsw-alias-border-selected: #8a988e; --dsw-alias-brand-primary-invert: #e4dfd7; --dsw-alias-brand-primary-new-colorprimary-new-color: #8abcd1; --dsw-alias-brand-primary: #e4dfd7; --dsw-alias-brand-text: #e4dfd7; --dsw-alias-button-contrast-fill: #e4dfd7; --dsw-alias-button-elevated-fill: #565d58; --dsw-alias-button-floating-fill: #3d3f3b; --dsw-alias-button-floating-hover: #474b4c; --dsw-alias-button-ghost-active-border: #757f79; --dsw-alias-button-ghost-active-fill: #565d58; --dsw-alias-button-ghost-active-hover: #636b66; --dsw-alias-button-info-fill: #8abcd1; --dsw-alias-button-info-hover: #619ac3; --dsw-alias-button-primary-dimmed: #565d58; --dsw-alias-button-primary-fill: #e4dfd7; --dsw-alias-button-primary-hover: #bab4a9; --dsw-alias-button-tool-bar-fill-invisible: rgba(31, 31, 31, 0.36); --dsw-alias-button-tool-bar-fill: rgba(84, 85, 87, 0.5); --dsw-alias-button-tool-bar-hover: rgba(84, 85, 87, 0.6); --dsw-alias-card-fill: #3d3f3b; --dsw-alias-card-fill-hover: #474b4c; --dsw-alias-card-tile-fill: color-mix(in srgb, #fbf8f3 5%, transparent); --dsw-alias-chart-messages: #7eb5cf; --dsw-alias-chart-system: #8a988e; --dsw-alias-chart-tools: #d276a3; --dsw-alias-hovercard-bg: #3d3f3b; --dsw-alias-hovercard-label-primary: #f8f4ed; --dsw-alias-hovercard-label-secondary: #9aa69b; --dsw-alias-hovercard-label-tertiary: #8a988e; --dsw-alias-hovercard-state-done: #d276a3; --dsw-alias-hovercard-state-error: #ee3f4d; --dsw-alias-illustration-background: #3d3f3b; --dsw-alias-illustration-backing: #565d58; --dsw-alias-illustration-detail: #757f79; --dsw-alias-illustration-inset: #565d58; --dsw-alias-illustration-shadow: #565d58; --dsw-alias-illustration-surface: #636b66; --dsw-alias-interactive-bg-active: rgb(228 223 215 / 14%); --dsw-alias-interactive-bg-hover-accent: rgb(228 223 215 / 24%); --dsw-alias-interactive-bg-hover-danger: rgb(238 63 77 / 15%); --dsw-alias-interactive-bg-hover-solid: #3d3f3b; --dsw-alias-interactive-bg-hover: rgb(228 223 215 / 8%); --dsw-alias-json-tree-hover: rgb(228 223 215 / 5%); --dsw-alias-json-tree-icon: #7c8a80; --dsw-alias-json-tree-keyword: #8abcd1; --dsw-alias-json-tree-number: #fb9968; --dsw-alias-json-tree-property: #c8adc4; --dsw-alias-json-tree-punctuation: #e4dfd7; --dsw-alias-json-tree-string: #f9d367; --dsw-alias-label-caption: #8a988e; --dsw-alias-label-deep-diving: color-mix(in srgb, #7eb5cf 55%, #8a988e); --dsw-alias-label-deep-diving-shimmer: color-mix(in srgb, #a9cbdb 65%, #8abcd1); --dsw-alias-label-dimmed: #565d58; --dsw-alias-label-on-color: #f8f4ed; --dsw-alias-label-primary-bluish: #e4dfd7; --dsw-alias-label-primary-dimmed: #bab4a9; --dsw-alias-label-primary-foreground: #1e201f; --dsw-alias-label-primary-inverted: #474b4c; --dsw-alias-label-primary: #e4dfd7; --dsw-alias-label-secondary: #9aa69b; --dsw-alias-label-shimmer: color-mix(in srgb, #fbf8f3 45%, transparent); --dsw-alias-label-tertiary: #8a988e; --dsw-alias-menu-icon: #bab4a9; --dsw-alias-link: #8abcd1; --dsw-alias-markdown-citation: #474b4c; --dsw-alias-markdown-code-block-banner: #3d3f3b; --dsw-alias-markdown-code-block: #2f332f; --dsw-alias-markdown-code-segment-selected: #474b4c; --dsw-alias-markdown-code-segment-unselected: #2f332f; --dsw-alias-markdown-inline-code: #474b4c; --dsw-alias-markdown-placeholder: #3d3f3b; --dsw-alias-markdown-tag: #3d3f3b; --dsw-alias-scrollbar-bg-l1: #636b66; --dsw-alias-scrollbar-bg-l2: #757f79; --dsw-alias-scrollbar-hover-l1: #757f79; --dsw-alias-scrollbar-hover-l2: #757f79; --dsw-alias-state-business-primary: #8abcd1; --dsw-alias-state-business-tertiary: #26566d; --dsw-alias-code-diff-added: rgb(150 194 78 / 12%); --dsw-alias-code-diff-deleted: rgb(238 63 77 / 12%); --dsw-alias-file-diff-added-bg: #2b3524; --dsw-alias-file-diff-added-gutter: #232b1c; --dsw-alias-file-diff-added-marker: #96c24e; --dsw-alias-file-diff-deleted-bg: #3a2023; --dsw-alias-file-diff-deleted-gutter: #2c1618; --dsw-alias-file-diff-deleted-marker: #ee3f4d; --dsw-alias-state-done-primary: #d276a3; --dsw-alias-state-error-primary: #ee3f4d; --dsw-alias-state-error-secondary: #ee3f4d; --dsw-alias-state-idle-primary: #757f79; --dsw-alias-state-success-primary: #96c24e; --dsw-alias-state-success-secondary: #a8d162; --dsw-alias-state-success-tertiary: #23331c; --dsw-alias-state-warn-label: #e08a5f; --dsw-alias-state-warn-primary: #c47751; --dsw-alias-state-warn-secondary: #e08a5f; --dsw-alias-state-warn-tertiary: #3d2a1f; --dsw-alias-switch-thumb: #8a988e; --dsw-alias-toast-action: #8abcd1; --dsw-alias-toast-bg: #565d58; --dsw-alias-toast-label: #f8f4ed; --dsw-alias-tooltip-bg: #565d58; --dsw-alias-tooltip-key-bg: color-mix(in srgb, #565d58, white 18%); --dsw-alias-tooltip-label: #f8f4ed; --dsw-alias-trajectory-accent: #619ac3; --dsw-alias-turn-trigger-bg: rgb(228 223 215 / 8%); --dsw-alias-turn-trigger-bg-hover: rgb(228 223 215 / 14%); --dsw-specific-bubble-highlight: #565d58; --dsw-specific-bubble: #3d3f3b; --dsw-specific-file-upload-track: rgba(0, 0, 0, 0.08); --dsw-specific-guide-hero: #636b66; --dsw-specific-sidebar-right-flash: #fbf8f3; --dsw-specific-input-major: #3d3f3b; --dsw-specific-login-input: #2f332f; --dsw-menu-surface-fill: rgb(43 49 44 / 72%); --dsw-alias-menu-group-header-fill: rgb(43 49 44 / 94%); --dsw-specific-menu: rgb(43 49 44 / 72%); --dsw-specific-selector: #3d3f3b; --dsw-specific-sidebar-fill: #1e201f; --dsw-specific-sidebar-nav-item-active-accent: #3d3f3b; --dsw-specific-sidebar-nav-item-active: #2f332f; --dsw-specific-tip: #2f332f; --shiki-foreground: #e4dfd7; --shiki-background: #2f332f; --shiki-token-constant: #fb9968; --shiki-token-string: #f9d367; --shiki-token-comment: #7c8a80; --shiki-token-keyword: #d276a3; --shiki-token-parameter: #fb9968; --shiki-token-function: #8abcd1; --shiki-token-string-expression: #f9d367; --shiki-token-punctuation: #8a988e; --shiki-token-link: #8abcd1;">
+    <div class="pane-head">dark</div>
+    <div class="mock">
+      <aside class="mock-sidebar">
+        <div class="nav active">Conversation</div>
+        <div class="nav">Files</div>
+        <div class="nav">Settings</div>
+      </aside>
+      <main class="mock-main">
+        <div class="mock-chat">
+          <p class="body">The assistant answers on the paper surface.</p>
+          <p class="secondary">Secondary line — timestamps, token counts.</p>
+          <p class="tertiary">Tertiary line — hints and metadata.</p>
+          <pre class="code"><span class="k">const</span> <span class="f">render</span> = (<span class="p">theme</span>) =&gt; {
+  <span class="c">// resolve the palette</span>
+  <span class="k">return</span> <span class="s">'chinolor'</span>
+}</pre>
+          <div class="actions">
+            <button class="primary">Primary</button>
+            <button class="ghost">Ghost</button>
+            <button class="danger">Delete</button>
+          </div>
+        </div>
+        <div class="mock-dialog">
+          <div class="dialog-title">Dialog on layer 1</div>
+          <div class="dialog-sub">Muted copy inside the raised surface</div>
+        </div>
+      </main>
+    </div>
+    <div class="swatches">
+      <section class="surfaces"><h3>Surfaces</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-base)"></span>
+        <code>--dsw-alias-bg-base</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-1)"></span>
+        <code>--dsw-alias-bg-layer-1</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-2)"></span>
+        <code>--dsw-alias-bg-layer-2</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-layer-3)"></span>
+        <code>--dsw-alias-bg-layer-3</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-overlay)"></span>
+        <code>--dsw-alias-bg-overlay</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-module-platform)"></span>
+        <code>--dsw-alias-bg-module-platform</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-specific-sidebar-fill)"></span>
+        <code>--dsw-specific-sidebar-fill</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-bg-document-preview)"></span>
+        <code>--dsw-alias-bg-document-preview</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-markdown-code-block)"></span>
+        <code>--dsw-alias-markdown-code-block</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-specific-bubble)"></span>
+        <code>--dsw-specific-bubble</code>
+      </div></section><section><h3>Ink</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-primary)"></span>
+        <code>--dsw-alias-label-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-secondary)"></span>
+        <code>--dsw-alias-label-secondary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-tertiary)"></span>
+        <code>--dsw-alias-label-tertiary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-caption)"></span>
+        <code>--dsw-alias-label-caption</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-label-dimmed)"></span>
+        <code>--dsw-alias-label-dimmed</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-link)"></span>
+        <code>--dsw-alias-link</code>
+      </div></section><section><h3>States</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-error-primary)"></span>
+        <code>--dsw-alias-state-error-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-warn-primary)"></span>
+        <code>--dsw-alias-state-warn-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-warn-label)"></span>
+        <code>--dsw-alias-state-warn-label</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-success-primary)"></span>
+        <code>--dsw-alias-state-success-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-done-primary)"></span>
+        <code>--dsw-alias-state-done-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-state-business-primary)"></span>
+        <code>--dsw-alias-state-business-primary</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-chart-messages)"></span>
+        <code>--dsw-alias-chart-messages</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--dsw-alias-chart-tools)"></span>
+        <code>--dsw-alias-chart-tools</code>
+      </div></section><section><h3>Syntax</h3>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-keyword)"></span>
+        <code>--shiki-token-keyword</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-string)"></span>
+        <code>--shiki-token-string</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-function)"></span>
+        <code>--shiki-token-function</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-constant)"></span>
+        <code>--shiki-token-constant</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-parameter)"></span>
+        <code>--shiki-token-parameter</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-comment)"></span>
+        <code>--shiki-token-comment</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-punctuation)"></span>
+        <code>--shiki-token-punctuation</code>
+      </div>
+      <div class="row">
+        <span class="chip" style="background: var(--shiki-token-link)"></span>
+        <code>--shiki-token-link</code>
+      </div></section>
+    </div>
+  </div></div>
+<footer>Each pane carries the resolved tokens as inline custom properties; the mock chrome above consumes the real --dsw-* names.</footer>
+</html>
